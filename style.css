@@ -1,0 +1,271 @@
+/* =====================================================================
+   Стилі сторінки завдань ЛР №4–№5
+   ===================================================================== */
+:root {
+  --bg: #f4f5f8;
+  --card: #ffffff;
+  --ink: #1c2230;
+  --muted: #5f6677;
+  --line: #dde1ea;
+  --accent: #3d5afe;
+  --console-bg: #1e1f24;
+  --console-ink: #e3e5ea;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.wrap { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+
+code {
+  padding: 0.05em 0.35em;
+  font-family: Consolas, "Courier New", monospace;
+  background: #e8ebf3;
+  border-radius: 0.3em;
+}
+
+/* ---------- Шапка ---------- */
+.top {
+  padding-block: 1.5rem 1rem;
+  color: #fff;
+  background: linear-gradient(120deg, #26315e, #3d5afe);
+}
+
+.top h1 { margin: 0; font-size: clamp(1.5rem, 2vw + 1rem, 2.2rem); }
+.top p { margin: 0.25rem 0 0.75rem; opacity: 0.85; }
+
+.top__nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.top__nav a {
+  padding: 0.3rem 0.9rem;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+}
+
+.top__nav a:hover { background: rgb(255 255 255 / 0.15); }
+
+/* ---------- Розкладка: завдання + консоль ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(20rem, 0.8fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding-block: 1.5rem 3rem;
+}
+
+.layout > * { min-width: 0; }
+
+.lab-block + .lab-block { margin-top: 2.5rem; }
+.lab-block h2 { margin: 0 0 0.25rem; }
+.lab-note { margin: 0 0 1rem; color: var(--muted); }
+
+.task-group {
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+  border-bottom: 2px solid var(--line);
+}
+
+.task {
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgb(28 34 48 / 0.05);
+}
+
+.task + .task { margin-top: 0.75rem; }
+
+.task__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.task__head h4 { margin: 0; font-size: 1.02rem; }
+
+.task__cond { margin: 0.5rem 0 0; color: var(--muted); }
+
+.btn-run,
+.btn-secondary,
+.console__head button,
+.slideshow__controls button {
+  flex-shrink: 0;
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.btn-run:hover,
+.btn-secondary:hover,
+.slideshow__controls button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.btn-secondary { background: #1f9d6b; }
+
+.hello-out { margin-left: 0.5rem; font-weight: 600; color: #1f9d6b; }
+
+/* ---------- Консоль ---------- */
+.console {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+  color: var(--console-ink);
+  background: var(--console-bg);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.25);
+}
+
+.console__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #34363e;
+}
+
+.console__head h2 { margin: 0; font-size: 1rem; letter-spacing: 0.04em; }
+.console__head button { padding: 0.25rem 0.7rem; font-size: 0.85rem; background: #34363e; }
+
+.console__out {
+  flex: 1;
+  min-height: 12rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.86rem;
+  list-style: none;
+}
+
+.log {
+  padding: 0.25rem 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-bottom: 1px solid #2a2c33;
+}
+
+.log--section {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: #8ab4ff;
+  background: #26282f;
+}
+
+.log--alert { color: #ffd479; }
+.log--prompt { color: #9fe3b5; }
+.log--warn { color: #ffd479; background: #3a3220; }
+.log--error { color: #ff8f8f; background: #3a2323; }
+
+.log--table { overflow-x: auto; }
+
+.log table {
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.log th,
+.log td {
+  padding: 0.2rem 0.6rem;
+  text-align: left;
+  border: 1px solid #3c3f48;
+}
+
+.log thead th { color: #fff; background: #2f323a; }
+.log tbody th { color: #8ab4ff; }
+
+.console__note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: #9aa0ad;
+  border-top: 1px solid #34363e;
+}
+
+/* ---------- Слайд-шоу (ЛР №4, завдання 9) ---------- */
+.slideshow { margin-top: 0.75rem; }
+
+.slideshow__stage {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  height: 18rem;
+  margin: 0;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  transition: background 0.6s ease;
+}
+
+.slideshow__img {
+  max-height: 13rem;
+  object-fit: contain;
+  animation: slide-in 0.5s ease;
+}
+
+.slideshow__caption { font-weight: 700; color: #fff; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+.slideshow__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+.slideshow__dots button {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  background: var(--line);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slideshow__dots button.is-active { background: var(--accent); }
+
+.slideshow__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.slideshow__controls label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.slideshow__controls input[type="number"] { width: 4.5rem; padding: 0.3rem; font: inherit; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .console { position: static; max-height: 28rem; }
+}
+
+@media (max-width: 480px) {
+  .task__head { flex-direction: column; align-items: flex-start; }
+  .slideshow__stage { height: 14rem; }
+}

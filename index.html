@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Практичні завдання з JavaScript до лабораторних робіт №4 і №5. Карпець Мирослав, ІО-45.">
+  <title>ЛР №4–№5: завдання з JavaScript — Карпець Мирослав, ІО-45</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- console-mirror.js першим: він створює реєстр TASKS і дублює вивід консолі на сторінку -->
+  <script src="js/console-mirror.js" defer></script>
+  <script src="js/lesson-4.js" defer></script>
+  <script src="js/lesson-5.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <h1>Завдання з JavaScript</h1>
+      <p>Лабораторні роботи №4 і №5 · Карпець Мирослав, ІО-45 · варіант 5</p>
+      <nav class="top__nav" aria-label="Лабораторні роботи">
+        <a href="#lr4">ЛР №4</a>
+        <a href="#lr5">ЛР №5</a>
+        <a href="index.html" id="show-all" hidden>← Усі завдання</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <div class="tasks">
+      <section class="lab-block" id="lr4" aria-labelledby="lr4-title">
+        <h2 id="lr4-title">ЛР №4. Основи JavaScript, масиви, функції</h2>
+        <p class="lab-note">Код і умови — у файлі <code>js/lesson-4.js</code>. Натисніть «Запустити», щоб виконати завдання.</p>
+        <div class="task-list" data-lab="lr4"></div>
+      </section>
+
+      <section class="lab-block" id="lr5" aria-labelledby="lr5-title">
+        <h2 id="lr5-title">ЛР №5. Об’єкти, колбеки, стрілочні функції</h2>
+        <p class="lab-note">Код і умови — у файлі <code>js/lesson-5.js</code>.</p>
+        <div class="task-list" data-lab="lr5"></div>
+      </section>
+    </div>
+
+    <aside class="console" aria-labelledby="console-title">
+      <div class="console__head">
+        <h2 id="console-title">Console</h2>
+        <button type="button" id="console-clear">Очистити</button>
+      </div>
+      <ol class="console__out" id="console-out" aria-live="polite"></ol>
+      <p class="console__note">Той самий вивід — у вкладці Console інструментів розробника (F12).</p>
+    </aside>
+  </main>
+
+</body>
+</html>
